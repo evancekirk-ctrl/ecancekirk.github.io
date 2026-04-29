@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitPulse — Live Strong, Train Smart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7222802927275986"
+     crossorigin="anonymous"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lime: #C8FF00;
+      --black: #0A0A0A;
+      --dark: #111111;
+      --card: #171717;
+      --mid: #2A2A2A;
+      --white: #F5F5F0;
+      --muted: #888;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200,255,0,0.1);
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--lime);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-cta {
+      background: var(--lime); color: var(--black);
+      padding: 0.5rem 1.2rem; border-radius: 2px;
+      font-size: 0.8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(200,255,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(200,255,0,0.12); color: var(--lime);
+      padding: 0.3rem 0.9rem; border-radius: 2px;
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(200,255,0,0.3);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--lime); }
+    .hero p {
+      font-size: 1.05rem; color: #aaa;
+      max-width: 440px; margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--lime); color: var(--black);
+      padding: 0.85rem 2rem; border-radius: 2px;
+      font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; letter-spacing: 0.05em;
+      text-transform: uppercase; transition: transform 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      border: 1px solid var(--mid); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 2px;
+      font-size: 0.9rem; text-decoration: none;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+    /* Hero right: big stat cards */
+    .hero-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; z-index: 1;
+      padding-left: 3rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--mid);
+      border-radius: 6px;
+      padding: 1.8rem 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::after {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%; background: var(--lime);
+    }
+    .stat-card:nth-child(2) { margin-top: 2rem; }
+    .stat-card:nth-child(4) { margin-top: -2rem; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 3rem; color: var(--lime);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* ── AD BANNER ── */
+    .ad-banner {
+      background: var(--card);
+      border-top: 1px solid var(--mid);
+      border-bottom: 1px solid var(--mid);
+      padding: 0.8rem 2.5rem;
+      text-align: center;
+    }
+    .ad-slot {
+      display: inline-block;
+      width: 728px; max-width: 100%; height: 90px;
+      background: var(--mid); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto;
+      color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; border: 1px dashed #333;
+    }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      padding: 5rem 2.5rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.75rem; color: var(--lime);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1; margin-bottom: 3rem;
+    }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    }
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--mid);
+      border-radius: 6px; padding: 2rem 1.5rem;
+      cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none; color: inherit;
+    }
+    .cat-card:hover { border-color: var(--lime); transform: translateY(-4px); }
+    .cat-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .cat-name { font-weight: 600; margin-bottom: 0.3rem; }
+    .cat-count { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── FEATURED POSTS ── */
+    .featured {
+      padding: 5rem 2.5rem;
+      background: var(--dark);
+    }
+    .featured-inner { max-width: 1200px; margin: 0 auto; }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+    .post-card {
+      background: var(--card);
+      border: 1px solid var(--mid);
+      border-radius: 8px; overflow: hidden;
+      text-decoration: none; color: inherit;
+      transition: border-color 0.2s;
+      display: block;
+    }
+    .post-card:hover { border-color: var(--lime); }
+    .post-img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover; display: block;
+      background: var(--mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .post-body { padding: 1.5rem; }
+    .post-tag {
+      display: inline-block;
+      background: rgba(200,255,0,0.1); color: var(--lime);
+      padding: 0.2rem 0.6rem; border-radius: 2px;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .post-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem; line-height: 1.1; margin-bottom: 0.8rem;
+    }
+    .post-card.small .post-title { font-size: 1.2rem; }
+    .post-meta { font-size: 0.78rem; color: var(--muted); }
+    .post-excerpt { font-size: 0.9rem; color: #aaa; margin: 0.6rem 0 1rem; line-height: 1.7; }
+
+    /* Side posts stack */
+    .side-posts { display: flex; flex-direction: column; gap: 1.5rem; }
+    .side-posts .post-img { aspect-ratio: 3/2; font-size: 2.5rem; }
+
+    /* ── SIDEBAR AD ── */
+    .sidebar-ad {
+      background: var(--card); border: 1px dashed #333;
+      border-radius: 6px; padding: 1rem;
+      text-align: center; color: var(--muted);
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      height: 250px; display: flex;
+      align-items: center; justify-content: center;
+    }
+
+    /* ── CONTENT + SIDEBAR LAYOUT ── */
+    .content-area {
+      max-width: 1200px; margin: 0 auto;
+      padding: 5rem 2.5rem;
+      display: grid; grid-template-columns: 1fr 300px; gap: 3rem;
+    }
+    .recent-posts h2 {
+      font-family: var(--font-display);
+      font-size: 2rem; margin-bottom: 2rem;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .post-list-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--mid);
+      text-decoration: none; color: inherit;
+      transition: color 0.2s;
+    }
+    .post-list-item:hover .post-list-title { color: var(--lime); }
+    .post-list-thumb {
+      width: 90px; height: 70px; flex-shrink: 0;
+      background: var(--mid); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .post-list-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; line-height: 1.4; }
+    .post-list-meta { font-size: 0.75rem; color: var(--muted); }
+
+    /* Sidebar */
+    .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+    .sidebar-widget {
+      background: var(--card); border: 1px solid var(--mid);
+      border-radius: 6px; padding: 1.5rem;
+    }
+    .widget-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem; margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--mid);
+    }
+    .widget-tag {
+      display: inline-block;
+      border: 1px solid var(--mid); color: var(--muted);
+      padding: 0.3rem 0.8rem; border-radius: 2px;
+      font-size: 0.78rem; margin: 0.3rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .widget-tag:hover { border-color: var(--lime); color: var(--lime); }
+    .newsletter-input {
+      width: 100%; padding: 0.7rem 1rem;
+      background: var(--mid); border: 1px solid #333;
+      color: var(--white); border-radius: 4px;
+      font-family: var(--font-body); font-size: 0.9rem;
+      margin-bottom: 0.8rem; outline: none;
+    }
+    .newsletter-input:focus { border-color: var(--lime); }
+    .newsletter-btn {
+      width: 100%; padding: 0.7rem;
+      background: var(--lime); color: var(--black);
+      border: none; border-radius: 4px;
+      font-weight: 600; font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .newsletter-btn:hover { opacity: 0.85; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--mid);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 2.5rem; color: var(--lime); margin-bottom: 0.5rem; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin: 1.5rem 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-note { font-size: 0.78rem; color: #555; }
+    .footer-ad {
+      width: 728px; max-width: 100%; height: 90px;
+      background: var(--mid); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 2rem auto;
+      color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; border: 1px dashed #333;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text > * { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+    .hero-tag  { animation-delay: 0.1s; }
+    .hero h1   { animation-delay: 0.25s; }
+    .hero p    { animation-delay: 0.4s; }
+    .hero-btns { animation-delay: 0.55s; }
+    .stat-card { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+    .stat-card:nth-child(1) { animation-delay: 0.4s; }
+    .stat-card:nth-child(2) { animation-delay: 0.5s; }
+    .stat-card:nth-child(3) { animation-delay: 0.6s; }
+    .stat-card:nth-child(4) { animation-delay: 0.7s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+      .hero-stats { padding-left: 0; margin-top: 3rem; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2,1fr); }
+      .content-area { grid-template-columns: 1fr; }
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">FitPulse</div>
+  <ul class="nav-links">
+    <li><a href="#categories">Topics</a></li>
+    <li><a href="#featured">Articles</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#newsletter" class="nav-cta">Subscribe Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Your Daily Fitness Source</div>
+    <h1>Live <span>Strong.</span><br>Train <span>Smart.</span></h1>
+    <p>Evidence-based fitness, nutrition science, and wellness strategies — written for real people who want real results.</p>
+    <div class="hero-btns">
+      <a href="#featured" class="btn-primary">Read Articles</a>
+      <a href="#newsletter" class="btn-ghost">Get Weekly Tips</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Articles Published</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">50K</div>
+      <div class="stat-label">Monthly Readers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Expert Contributors</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Reader Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- AD BANNER (replace with real AdSense code) -->
+<div class="ad-banner">
+  <!--
+    GOOGLE ADSENSE — Replace this comment block with your actual ad code.
+    1. Sign up at https://adsense.google.com
+    2. Add your site, get approved, then paste your ad unit code here.
+    Example:
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+  <div class="ad-slot">[ Google AdSense 728×90 — Leaderboard Ad ]</div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-label">Explore Topics</div>
+  <h2 class="section-title">What Are You<br>Training For?</h2>
+  <div class="cat-grid">
+    <a href="#" class="cat-card">
+      <div class="cat-icon">🏋️</div>
+      <div class="cat-name">Strength Training</div>
+      <div class="cat-count">48 articles</div>
+    </a>
+    <a href="#" class="cat-card">
+      <div class="cat-icon">🥗</div>
+      <div class="cat-name">Nutrition</div>
+      <div class="cat-count">62 articles</div>
+    </a>
+    <a href="#" class="cat-card">
+      <div class="cat-icon">🧘</div>
+      <div class="cat-name">Recovery & Sleep</div>
+      <div class="cat-count">31 articles</div>
+    </a>
+    <a href="#" class="cat-card">
+      <div class="cat-icon">🏃</div>
+      <div class="cat-name">Cardio & Endurance</div>
+      <div class="cat-count">39 articles</div>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED POSTS -->
+<section class="featured" id="featured">
+  <div class="featured-inner">
+    <div class="section-label">Editor's Picks</div>
+    <h2 class="section-title">Featured Articles</h2>
+    <div class="posts-grid">
+      <!-- Main feature -->
+      <a href="#" class="post-card">
+        <div class="post-img">🏋️</div>
+        <div class="post-body">
+          <span class="post-tag">Strength</span>
+          <h3 class="post-title">The Science of Progressive Overload: How to Keep Growing Past Your Plateau</h3>
+          <p class="post-excerpt">Most trainees stop making gains because they misunderstand what progressive overload actually means. It's not just adding weight — here's the full picture.</p>
+          <div class="post-meta">Evans · 8 min read · May 2025</div>
+        </div>
+      </a>
+      <!-- Side posts -->
+      <div class="side-posts">
+        <a href="#" class="post-card small">
+          <div class="post-img">🥗</div>
+          <div class="post-body">
+            <span class="post-tag">Nutrition</span>
+            <h3 class="post-title">Protein Timing: Does It Actually Matter?</h3>
+            <div class="post-meta">5 min read</div>
+          </div>
+        </a>
+        <a href="#" class="post-card small">
+          <div class="post-img">😴</div>
+          <div class="post-body">
+            <span class="post-tag">Recovery</span>
+            <h3 class="post-title">Why Sleep Is Your Best Performance Drug</h3>
+            <div class="post-meta">6 min read</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT + SIDEBAR -->
+<div class="content-area">
+  <!-- Recent posts -->
+  <div class="recent-posts">
+    <h2>Recent Articles</h2>
+    <div class="post-list">
+      <a href="#" class="post-list-item">
+        <div class="post-list-thumb">🔥</div>
+        <div>
+          <div class="post-list-title">HIIT vs. Steady-State Cardio: Which Burns More Fat?</div>
+          <div class="post-list-meta">Cardio · 7 min read · Apr 2025</div>
+        </div>
+      </a>
+      <a href="#" class="post-list-item">
+        <div class="post-list-thumb">💪</div>
+        <div>
+          <div class="post-list-title">The 5 Dumbbell Exercises Every Beginner Must Master</div>
+          <div class="post-list-meta">Strength · 5 min read · Apr 2025</div>
+        </div>
+      </a>
+      <a href="#" class="post-list-item">
+        <div class="post-list-thumb">🧪</div>
+        <div>
+          <div class="post-list-title">Creatine: What the Science Really Says in 2025</div>
+          <div class="post-list-meta">Nutrition · 9 min read · Mar 2025</div>
+        </div>
+      </a>
+      <a href="#" class="post-list-item">
+        <div class="post-list-thumb">🧘</div>
+        <div>
+          <div class="post-list-title">Mobility Work: The Missing 15 Minutes in Your Routine</div>
+          <div class="post-list-meta">Recovery · 4 min read · Mar 2025</div>
+        </div>
+      </a>
+      <a href="#" class="post-list-item">
+        <div class="post-list-thumb">⚖️</div>
+        <div>
+          <div class="post-list-title">Calorie Deficit Without Losing Muscle: A Practical Guide</div>
+          <div class="post-list-meta">Nutrition · 10 min read · Feb 2025</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <!-- Sidebar Ad -->
+    <div class="sidebar-ad">
+      <!--
+        AdSense 300×250 Medium Rectangle
+        Paste your ad unit code here after approval.
+      -->
+      [ AdSense 300×250 Ad ]
+    </div>
+
+    <!-- Newsletter widget -->
+    <div class="sidebar-widget" id="newsletter">
+      <div class="widget-title">Weekly Tips</div>
+      <p style="font-size:0.85rem;color:#aaa;margin-bottom:1rem;">Get the best fitness content delivered every Monday. Free, forever.</p>
+      <input class="newsletter-input" type="email" placeholder="your@email.com" />
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+
+    <!-- Tags widget -->
+    <div class="sidebar-widget">
+      <div class="widget-title">Browse Tags</div>
+      <span class="widget-tag">Muscle Gain</span>
+      <span class="widget-tag">Fat Loss</span>
+      <span class="widget-tag">Meal Prep</span>
+      <span class="widget-tag">Home Workout</span>
+      <span class="widget-tag">Running</span>
+      <span class="widget-tag">Supplements</span>
+      <span class="widget-tag">Mindset</span>
+      <span class="widget-tag">Beginners</span>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER AD -->
+<div style="background:var(--dark);padding:1rem 2.5rem;border-top:1px solid var(--mid);">
+  <div class="footer-ad">[ AdSense 728×90 — Footer Leaderboard ]</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FitPulse</div>
+  <p style="color:var(--muted);font-size:0.85rem;">Evidence-based fitness for everyday people.</p>
+  <div class="footer-links">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Articles</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Contact</a>
+  </div>
+  <p class="footer-note">© 2025 FitPulse. All rights reserved. AdSense revenue supports this free resource.</p>
+</footer>
+
+</body>
+</html>
